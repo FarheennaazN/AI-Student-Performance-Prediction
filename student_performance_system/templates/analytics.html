@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<div class="page-head"><div><h2>Performance Analytics</h2><p class="text-muted mb-0">Class-level insights and model evaluation</p></div></div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-5"><div class="panel"><h5>Performance Distribution (Pie)</h5><canvas id="catPie" height="220"></canvas></div></div>
+  <div class="col-lg-7"><div class="panel"><h5>Category Counts (Bar)</h5><canvas id="catBar" height="150"></canvas></div></div>
+  <div class="col-lg-6"><div class="panel"><h5>Attendance vs Predicted Score</h5><canvas id="scatter" height="200"></canvas></div></div>
+  <div class="col-lg-6"><div class="panel"><h5>Average Predicted Score by Semester</h5><canvas id="semChart" height="200"></canvas></div></div>
+  <div class="col-12"><div class="panel"><h5>Student-wise Performance</h5><div class="chart-scroll"><div id="studentBarWrap"><canvas id="studentBar"></canvas></div></div></div></div>
+</div>
+<div class="panel"><h5><i class="bi bi-cpu"></i> Model Evaluation</h5>
+{% if m %}
+  <div class="row text-center g-2 mb-3">
+    <div class="col-6 col-md-3"><div class="mini">{{ m.r2 }}<small>R&sup2; score</small></div></div>
+    <div class="col-6 col-md-3"><div class="mini">{{ m.mae }}<small>MAE (marks)</small></div></div>
+    <div class="col-6 col-md-3"><div class="mini">{{ m.rmse }}<small>RMSE</small></div></div>
+    <div class="col-6 col-md-3"><div class="mini">{{ m.category_accuracy }}%<small>Category accuracy</small></div></div></div>
+  <p class="mb-1"><strong>Algorithm:</strong> {{ m.algorithm }} &middot; trained on {{ m.train_rows }} rows, tested on {{ m.test_rows }} rows &middot; 5-fold CV R&sup2;: {{ m.cv_r2_mean }}</p>
+  <p class="mb-0 small text-muted">Feature importance: {% for k, v in m.feature_importance.items() %}{{ k.replace('_',' ') }} {{ '%.0f'|format(v*100) }}%{{ ', ' if not loop.last }}{% endfor %}</p>
+{% else %}<p class="text-muted mb-0">Run <code>python train_model.py</code> to generate metrics.</p>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script>initAnalytics();</script>{% endblock %}

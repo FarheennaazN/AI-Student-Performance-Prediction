@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card">
+  <h3 class="fw-bold text-center mb-1">Create account</h3>
+  <p class="text-muted text-center mb-4">Teachers and administrators</p>
+  <form method="post">
+    <label class="form-label">Full name</label><input class="form-control mb-3" name="name" required>
+    <label class="form-label">Username</label><input class="form-control mb-3" name="username" required>
+    <label class="form-label">Role</label>
+    <select class="form-select mb-3" name="role"><option value="teacher">Teacher</option><option value="admin">Administrator</option></select>
+    <label class="form-label">Password (min 6 characters)</label><input class="form-control mb-3" type="password" name="password" minlength="6" required>
+    <label class="form-label">Confirm password</label><input class="form-control mb-4" type="password" name="confirm" required>
+    <button class="btn btn-purple w-100">Register</button>
+  </form>
+  <p class="text-center mt-3 mb-0">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</div></div>
+{% endblock %}

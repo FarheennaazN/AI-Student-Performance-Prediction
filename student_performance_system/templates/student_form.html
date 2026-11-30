@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if edit else 'Add' }} Student{% endblock %}
+{% block content %}
+<div class="page-head"><div><h2>{{ 'Edit Student' if edit else 'Add Student' }}</h2><p class="text-muted mb-0">Enter details; the AI model predicts performance as you type</p></div></div>
+<div class="row g-3">
+  <div class="col-lg-8"><div class="panel">
+    <form method="post" id="studentForm"><div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Student name</label><input class="form-control" name="name" value="{{ s.get('name','') }}" required></div>
+      <div class="col-md-6"><label class="form-label">USN / Register number</label><input class="form-control" name="usn" value="{{ s.get('usn','') }}" required></div>
+      <div class="col-md-6"><label class="form-label">Department</label>
+        <input class="form-control" name="department" list="depts" value="{{ s.get('department','') }}" required>
+        <datalist id="depts"><option>Computer Science</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Information Science</option></datalist></div>
+      <div class="col-md-6"><label class="form-label">Semester (1-8)</label><input class="form-control" type="number" min="1" max="8" name="semester" value="{{ s.get('semester','') }}" required></div>
+      <div class="col-md-6"><label class="form-label">Attendance (%)</label><input class="form-control calc" type="number" step="0.1" min="0" max="100" name="attendance" value="{{ s.get('attendance','') }}" required></div>
+      <div class="col-md-6"><label class="form-label">Internal marks (out of 100)</label><input class="form-control calc" type="number" step="0.1" min="0" max="100" name="internal_marks" value="{{ s.get('internal_marks','') }}" required></div>
+      <div class="col-md-6"><label class="form-label">Assignment score (out of 100)</label><input class="form-control calc" type="number" step="0.1" min="0" max="100" name="assignment_score" value="{{ s.get('assignment_score','') }}" required></div>
+      <div class="col-md-6"><label class="form-label">Previous semester result (%)</label><input class="form-control calc" type="number" step="0.1" min="0" max="100" name="previous_result" value="{{ s.get('previous_result','') }}" required></div>
+      <div class="col-12 d-flex gap-2"><button class="btn btn-purple"><i class="bi bi-cpu"></i> {{ 'Update & Re-predict' if edit else 'Save & Predict' }}</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('students') }}">Cancel</a></div>
+    </div></form></div></div>
+  <div class="col-lg-4"><div class="panel" id="livePanel"><h5>Live Prediction</h5>
+    <p class="text-muted" id="liveHint">Fill in the four academic fields to see the prediction.</p>
+    <div id="liveResult" class="d-none"><div class="score-ring"><span id="liveScore">0</span><small>/ 100</small></div>
+      <div class="text-center mb-2"><span id="liveCat" class="cat"></span> <span id="liveRisk" class="badge bg-danger d-none">At risk</span></div>
+      <ul class="small ps-3 mb-0" id="liveTips"></ul></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script>initLivePredict();</script>{% endblock %}

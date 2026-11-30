@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head"><div><h2>Dashboard</h2><p class="text-muted mb-0">Overview of class performance and academic risk</p></div>
+  <a class="btn btn-purple" href="{{ url_for('add_student') }}"><i class="bi bi-plus-lg"></i> Add Student</a></div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3"><div class="stat-card"><i class="bi bi-people icon c-blue"></i><div><div class="num">{{ stats.total }}</div><div class="lbl">Total Students</div></div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><i class="bi bi-emoji-smile icon c-green"></i><div><div class="num">{{ stats.good }}</div><div class="lbl">Performing Well</div></div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><i class="bi bi-dash-circle icon c-purple"></i><div><div class="num">{{ stats.average }}</div><div class="lbl">Average</div></div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><i class="bi bi-exclamation-octagon icon c-red"></i><div><div class="num">{{ stats.risk }}</div><div class="lbl">At Academic Risk</div></div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-lg-7"><div class="panel"><h5>Overall Class Performance (average scores)</h5><canvas id="avgChart" height="140"></canvas></div></div>
+  <div class="col-lg-5"><div class="panel"><h5>Performance Distribution</h5><canvas id="catPie" height="200"></canvas></div></div>
+</div>
+<div class="panel">
+  <h5>Students needing attention</h5>
+  {% if at_risk %}
+  <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th>Name</th><th>USN</th><th>Attendance</th><th>Predicted</th><th>Category</th><th></th></tr></thead>
+    <tbody>{% for r in at_risk %}
+    <tr class="table-weak"><td>{{ r.name }}</td><td>{{ r.usn }}</td>
+      <td>{{ '%.0f'|format(r.attendance) }}%{% if r.attendance < low_att %} <span class="badge bg-danger">Low</span>{% endif %}</td>
+      <td>{{ '%.1f'|format(r.predicted_score) }}</td><td><span class="cat cat-{{ r.category }}">{{ r.category }}</span></td>
+      <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('student_detail', sid=r.id) }}">View</a></td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}<p class="text-muted mb-0">No students are currently at risk.</p>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script>initDashboard();</script>{% endblock %}

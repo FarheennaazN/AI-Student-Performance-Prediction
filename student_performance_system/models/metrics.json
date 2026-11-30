@@ -1,0 +1,17 @@
+{
+  "algorithm": "Random Forest Regressor",
+  "train_rows": 479,
+  "test_rows": 120,
+  "r2": 0.954,
+  "mae": 2.69,
+  "rmse": 3.253,
+  "category_accuracy": 84.17,
+  "cv_r2_mean": 0.9646,
+  "linear_regression_r2": 0.9697,
+  "feature_importance": {
+    "attendance": 0.0123,
+    "internal_marks": 0.1641,
+    "assignment_score": 0.0366,
+    "previous_result": 0.787
+  }
+}
